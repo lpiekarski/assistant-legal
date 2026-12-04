@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sejf asystenta</title>
+<link rel="stylesheet" href="vault.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Dodaj do sejfu</h1>
+  <p class="note">Dane są szyfrowane na tym telefonie kluczem Twojego bota. Telegram i model AI widzą tylko zaszyfrowany tekst.</p>
+  <p class="note">Klucz sejfu: <strong id="fp">…</strong> (musi się zgadzać z tym, co pokazał bot)</p>
+
+  <div class="tabs">
+    <label><input type="radio" name="kind" value="login" checked> Login</label>
+    <label><input type="radio" name="kind" value="card"> Karta</label>
+  </div>
+
+  <form id="f" autocomplete="off">
+    <label>Nazwa <input name="label" required maxlength="60" placeholder="np. Deutsche Bahn"></label>
+
+    <fieldset id="login">
+      <label>Strona (domena) <input name="domain" inputmode="url" placeholder="bahn.de"></label>
+      <label>Login / e-mail <input name="username" autocapitalize="none"></label>
+      <label>Hasło <input name="password" type="password"></label>
+    </fieldset>
+
+    <fieldset id="card" hidden>
+      <label>Właściciel karty <input name="holder" autocapitalize="characters"></label>
+      <label>Numer karty <input name="number" inputmode="numeric" maxlength="23"></label>
+      <div class="row">
+        <label>Miesiąc <input name="exp_month" inputmode="numeric" maxlength="2" placeholder="MM"></label>
+        <label>Rok <input name="exp_year" inputmode="numeric" maxlength="4" placeholder="RRRR"></label>
+        <label>CVC <input name="cvc" type="password" inputmode="numeric" maxlength="4"></label>
+      </div>
+    </fieldset>
+
+    <p id="err" class="err" hidden></p>
+    <button type="submit">🔐 Zaszyfruj i zapisz</button>
+  </form>
+</main>
+<script src="vault.js"></script>
+</body>
+</html>
